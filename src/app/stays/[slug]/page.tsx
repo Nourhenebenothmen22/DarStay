@@ -100,7 +100,7 @@ export default async function StayPage({ params }: Props) {
           {facts.map((fact) => (
             <div key={fact.label} className="min-w-0 bg-canvas py-5 pr-5 sm:pr-6">
               <dt className="text-[0.75rem] font-semibold uppercase tracking-[0.1em] text-muted">{fact.label}</dt>
-              <dd className={`mt-3 font-display leading-[1.05] text-forest ${fact.label === "Season" ? "text-[clamp(1.5rem,2.4vw,2.75rem)] md:whitespace-nowrap" : "text-[clamp(1.75rem,3vw,2.75rem)]"}`}>
+              <dd className="mt-3 font-display text-[clamp(1.6rem,2.8vw,2.75rem)] leading-[1.1] text-forest [overflow-wrap:anywhere] [text-wrap:pretty]">
                 {fact.value}
               </dd>
             </div>
