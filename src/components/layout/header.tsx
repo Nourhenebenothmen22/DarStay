@@ -86,7 +86,7 @@ export function Header() {
                     href={link.href}
                     aria-current={active ? "location" : undefined}
                     className={cn(
-                      "border-b pb-1 text-label font-medium transition-colors motion-safe:duration-150",
+                      "inline-flex min-h-11 items-center border-b pb-1 text-label font-medium transition-colors motion-safe:duration-150",
                       active
                         ? "border-forest text-forest"
                         : "border-transparent text-ink hover:border-forest hover:text-forest",
