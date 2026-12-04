@@ -1,5 +1,6 @@
-import { getMaxSleeps, getMonths, getRegions } from "@/lib/plan-stay";
+import { getMaxSleeps, getRegions } from "@/lib/plan-stay";
 import { GuestsField } from "@/components/plan-a-stay/guests-field";
+import { DateRangeField } from "@/components/plan-a-stay/date-range-field";
 
 const fieldClassName =
   "group relative flex min-w-0 flex-col justify-end bg-canvas px-4 py-3 focus-within:z-10 sm:px-5";
@@ -17,8 +18,6 @@ const chevronStyle = {
 export function PlanStayBar() {
   const regions = getRegions();
   const maxSleeps = getMaxSleeps();
-  const months = getMonths();
-  const defaultMonth = months.includes("June") ? "June" : (months[0] ?? "June");
 
   return (
     <div>
@@ -60,25 +59,10 @@ export function PlanStayBar() {
           </div>
 
           <div className={fieldClassName}>
-            <label
-              htmlFor="plan-month"
-              className="block text-[0.75rem] font-semibold uppercase tracking-[0.12em] text-muted"
-            >
+            <span className="block text-[0.75rem] font-semibold uppercase tracking-[0.12em] text-muted">
               Dates
-            </label>
-            <select
-              id="plan-month"
-              name="month"
-              defaultValue={defaultMonth}
-              className={controlClassName}
-              style={chevronStyle}
-            >
-              {months.map((month) => (
-                <option key={month} value={month}>
-                  {month}
-                </option>
-              ))}
-            </select>
+            </span>
+            <DateRangeField fromName="from" toName="to" />
             <span
               aria-hidden="true"
               className="pointer-events-none absolute inset-x-0 bottom-0 h-[2px] bg-accent opacity-0 transition-opacity duration-150 group-focus-within:opacity-100"
