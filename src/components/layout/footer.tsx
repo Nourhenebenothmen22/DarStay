@@ -29,7 +29,7 @@ export function Footer() {
               <h2 className="text-[0.9375rem] font-semibold leading-[1.4] text-forest">
                 Explore
               </h2>
-              <ul className="mt-4 list-none space-y-0 p-0">
+              <ul className="mt-3 list-none space-y-0 p-0">
                 {site.nav.map((link) => (
                   <li key={link.href}>
                     <a href={link.href} className={footerLinkClass}>
@@ -44,7 +44,7 @@ export function Footer() {
               <h2 className="text-[0.9375rem] font-semibold leading-[1.4] text-forest">
                 Practical
               </h2>
-              <ul className="mt-4 list-none space-y-0 p-0">
+              <ul className="mt-3 list-none space-y-0 p-0">
                 <li>
                   <a href={site.hostCta.href} className={footerLinkClass}>
                     {site.hostCta.label}
