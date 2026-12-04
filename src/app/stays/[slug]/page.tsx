@@ -134,7 +134,7 @@ export default async function StayPage({ params }: Props) {
           <div className="grid gap-px border-y border-hairline bg-hairline sm:grid-cols-2">
             {[{ label: "Previous stay", stay: neighbors.prev }, { label: "Next stay", stay: neighbors.next }].map((item) => (
               <Link key={item.label} href={`/stays/${item.stay.slug}`}
-                className="group block bg-canvas py-8 pr-6 transition-[padding-inline,background-color] duration-200 hover:bg-surface-subtle hover:px-4 focus-visible:bg-surface-subtle focus-visible:px-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-forest focus-visible:ring-offset-2 focus-visible:ring-offset-canvas">
+                className="group block bg-canvas py-8 pr-6 transition-[padding-inline,background-color] duration-200 motion-reduce:transition-none hover:bg-surface-subtle hover:px-4 focus-visible:bg-surface-subtle focus-visible:px-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-forest focus-visible:ring-offset-2 focus-visible:ring-offset-canvas">
                 <p className="text-[0.75rem] font-semibold uppercase tracking-[0.1em] text-muted">{item.label}</p>
                 <p className="mt-3 font-display text-[clamp(1.75rem,3vw,2.75rem)] leading-[1.1] text-forest transition-transform duration-200 motion-reduce:transition-none group-hover:translate-x-2 group-focus-visible:translate-x-2">
                   {item.stay.name}
