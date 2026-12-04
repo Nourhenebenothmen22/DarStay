@@ -53,17 +53,6 @@ export function Footer() {
                 <li>
                   <CreditsDialog />
                 </li>
-                <li>
-                  <a
-                    href={site.licenseUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className={footerLinkClass}
-                  >
-                    Photography: Unsplash
-                    <span className="sr-only"> (opens in a new tab)</span>
-                  </a>
-                </li>
               </ul>
             </nav>
           </div>
