@@ -61,6 +61,7 @@ export function Collection() {
                         fill
                         sizes="(min-width: 1024px) 58vw, 100vw"
                         className="object-cover transition-transform duration-[600ms] ease-out motion-reduce:transition-none group-hover:scale-[1.02]"
+                        style={{ objectPosition: stay.image.position ?? "center center" }}
                       />
                     </div>
                   </div>

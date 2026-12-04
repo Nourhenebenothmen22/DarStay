@@ -53,6 +53,7 @@ export const stays: readonly Stay[] = [
       alt: "A stone farmhouse with a tiled roof above rows of vines.",
       width: 1600,
       height: 1067,
+      position: "center 42%",
     },
     gallery: [
       {
@@ -88,6 +89,7 @@ export const stays: readonly Stay[] = [
       alt: "Whitewashed village houses above a blue pool and the sea.",
       width: 1600,
       height: 1067,
+      position: "center 45%",
     },
     gallery: [
       {
@@ -123,6 +125,7 @@ export const stays: readonly Stay[] = [
       alt: "A white courtyard seen through a brick arch, with a tiled fountain and climbing plants.",
       width: 1600,
       height: 1067,
+      position: "center 50%",
     },
     gallery: [
       {
@@ -158,6 +161,7 @@ export const stays: readonly Stay[] = [
       alt: "A white courtyard with an open doorway and a stone floor.",
       width: 1600,
       height: 1067,
+      position: "center 45%",
     },
     gallery: [
       {
@@ -193,6 +197,7 @@ export const stays: readonly Stay[] = [
       alt: "A row of white trulli houses with grey stone roofs.",
       width: 1600,
       height: 1067,
+      position: "center 50%",
     },
     gallery: [
       {

@@ -93,7 +93,7 @@ async function StaysResults({ searchParams }: { searchParams: SearchParams }) {
                 <li key={stay.id} className="border-b border-hairline py-8 lg:py-10">
                   <article className="grid gap-5 sm:grid-cols-[minmax(0,1fr)_minmax(0,1.4fr)] lg:grid-cols-12 lg:items-end lg:gap-8">
                     <Link href={href} className="group relative block aspect-[4/3] overflow-hidden bg-surface-subtle focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-forest focus-visible:ring-offset-2 lg:col-span-5">
-                      <Image src={stay.image.src} alt={stay.image.alt} fill sizes="(min-width: 1024px) 38vw, (min-width: 640px) 42vw, 100vw" className="object-cover transition-transform duration-[500ms] ease-out motion-reduce:transition-none group-hover:scale-[1.02]" />
+                      <Image src={stay.image.src} alt={stay.image.alt} fill sizes="(min-width: 1024px) 38vw, (min-width: 640px) 42vw, 100vw" className="object-cover transition-transform duration-[500ms] ease-out motion-reduce:transition-none group-hover:scale-[1.02]" style={{ objectPosition: stay.image.position ?? "center center" }} />
                     </Link>
                     <div className="min-w-0 lg:col-span-6 lg:col-start-7">
                       <p className="text-[0.75rem] font-semibold uppercase tracking-[0.08em] text-accent-ink">{stayTypeLabels[stay.type]} · {stay.region}</p>

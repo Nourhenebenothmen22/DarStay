@@ -91,7 +91,8 @@ export default async function StayPage({ params }: Props) {
       <Container className="mt-8 lg:mt-10">
         <div className="relative aspect-[4/3] overflow-hidden bg-surface-subtle lg:aspect-[3/2]">
           <Image src={stay.image.src} alt={stay.image.alt} fill priority fetchPriority="high"
-            sizes="(min-width: 1024px) 92vw, 100vw" className="object-cover" />
+            sizes="(min-width: 1024px) 92vw, 100vw" className="object-cover"
+            style={{ objectPosition: stay.image.position ?? "center center" }} />
         </div>
       </Container>
 

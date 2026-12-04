@@ -3,6 +3,8 @@ export type ImageAsset = Readonly<{
   alt: string;
   width: number;
   height: number;
+  /** CSS object-position for responsive crops (e.g. "center 40%"). */
+  position?: string;
 }>;
 
 export type GalleryImage = ImageAsset &
