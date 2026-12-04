@@ -7,7 +7,6 @@ import { MobileNav } from "@/components/layout/mobile-nav";
 import { cn } from "@/lib/cn";
 
 export function Header() {
-  const [scrolled, setScrolled] = useState(false);
   const [activeHref, setActiveHref] = useState<string | null>(null);
   const headerRef = useRef<HTMLElement>(null);
 
@@ -16,8 +15,6 @@ export function Header() {
 
     function update() {
       frame = 0;
-      setScrolled(window.scrollY > 8);
-
       const threshold = (headerRef.current?.offsetHeight ?? 0) + 24;
       let next: string | null = null;
 
@@ -59,12 +56,7 @@ export function Header() {
   return (
     <header
       ref={headerRef}
-      className={cn(
-        "sticky top-0 z-50 border-b transition-[background-color,border-color,backdrop-filter] motion-safe:duration-200",
-        scrolled
-          ? "border-hairline bg-canvas/95 backdrop-blur-md"
-          : "border-transparent bg-canvas",
-      )}
+      className="sticky top-0 z-50 border-b border-hairline bg-canvas"
     >
       <Container className="flex min-h-18 flex-wrap items-center justify-between gap-x-6 gap-y-3 py-3 lg:min-h-22 lg:flex-nowrap lg:py-0">
         <a
