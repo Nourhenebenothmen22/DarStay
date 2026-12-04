@@ -31,8 +31,7 @@ export function EnquiryDialog({ staySlug, stayName }: Props) {
 
   return (
     <div className="mt-10 border-t border-hairline pt-8 lg:pt-10">
-      <p className="text-[0.8125rem] font-semibold uppercase tracking-[0.12em] text-accent-ink">Plan your stay</p>
-      <h2 className="mt-4 font-display text-[clamp(1.75rem,3vw,2.75rem)] leading-[1.1] tracking-[-0.015em] text-forest">Request this stay</h2>
+      <h2 className="font-display text-[clamp(1.75rem,3vw,2.5rem)] leading-[1.15] tracking-[-0.01em] text-forest">Request this stay</h2>
       <p className="mt-5 max-w-[38rem] text-[1rem] leading-[1.75] text-muted">
         Send a note about {stayName}. This is not a booking or availability confirmation.
       </p>
