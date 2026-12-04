@@ -1,4 +1,5 @@
 import { stays } from "@/content/stays";
+import type { Stay } from "@/types/stay";
 
 export const MONTHS = [
   "January", "February", "March", "April", "May", "June",
@@ -18,6 +19,71 @@ export function seasonIncludesMonth(season: string, month: string): boolean {
   const target = monthIndex(month);
   if (start < 0 || end < 0 || target < 0) return true;
   return start <= end ? target >= start && target <= end : target >= start || target <= end;
+}
+
+function monthsInRange(from: string | undefined, to: string | undefined): string[] {
+  if (!from) return [];
+  const start = new Date(from + "T00:00:00");
+  const end = new Date((to || from) + "T00:00:00");
+  if (Number.isNaN(start.getTime()) || Number.isNaN(end.getTime())) return [];
+  const out: string[] = [];
+  const cursor = new Date(start.getFullYear(), start.getMonth(), 1);
+  const last = new Date(end.getFullYear(), end.getMonth(), 1);
+  for (let i = 0; i < 12 && cursor <= last; i++) {
+    out.push(MONTHS[cursor.getMonth()]);
+    cursor.setMonth(cursor.getMonth() + 1);
+  }
+  return out;
+}
+
+export function seasonOverlapsDates(season: string, from?: string, to?: string): boolean {
+  const months = monthsInRange(from, to);
+  if (months.length === 0) return false;
+  return months.some((m) => seasonIncludesMonth(season, m));
+}
+
+export type StayMatch = { stay: Stay; reason: string; fits: boolean };
+
+export type SearchParams = { where?: string; guests?: number; from?: string; to?: string };
+
+export function rankStays(params: SearchParams): { matches: StayMatch[]; others: StayMatch[] } {
+  const where = params.where && params.where !== "all" ? params.where : undefined;
+  const guests = params.guests && params.guests > 0 ? params.guests : undefined;
+  const hasDates = Boolean(params.from);
+
+  const scored = stays.map((stay) => {
+    const regionMatch = !where || stay.region === where;
+    const sleepsFit = !guests || stay.sleeps >= guests;
+    const surplus = guests ? Math.max(0, stay.sleeps - guests) : 0;
+    const seasonMatch = hasDates ? seasonOverlapsDates(stay.season, params.from, params.to) : false;
+    const fits = regionMatch && sleepsFit;
+
+    const reasons: string[] = [];
+    if (guests) reasons.push(`Sleeps ${stay.sleeps} for your party of ${guests}`);
+    if (where && regionMatch) reasons.push(stay.region);
+    if (hasDates && seasonMatch) reasons.push("In season for your dates");
+    if (reasons.length === 0) reasons.push(`${stay.region} · Sleeps ${stay.sleeps}`);
+
+    return { stay, reason: reasons.join(" · "), fits, regionMatch, sleepsFit, surplus, seasonMatch };
+  });
+
+  const ranked = [...scored].sort((a, b) => {
+    const aRegion = a.regionMatch ? 0 : 1;
+    const bRegion = b.regionMatch ? 0 : 1;
+    if (aRegion !== bRegion) return aRegion - bRegion;
+    const aFit = a.sleepsFit ? 0 : 1;
+    const bFit = b.sleepsFit ? 0 : 1;
+    if (aFit !== bFit) return aFit - bFit;
+    if (a.surplus !== b.surplus) return a.surplus - b.surplus;
+    const aSeason = a.seasonMatch ? 0 : 1;
+    const bSeason = b.seasonMatch ? 0 : 1;
+    if (aSeason !== bSeason) return aSeason - bSeason;
+    return 0;
+  });
+
+  const matches = ranked.filter((r) => r.fits).map(({ stay, reason, fits }) => ({ stay, reason, fits }));
+  const others = ranked.filter((r) => !r.fits).map(({ stay, reason, fits }) => ({ stay, reason, fits }));
+  return { matches, others };
 }
 
 export function getRegions(): string[] {

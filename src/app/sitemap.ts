@@ -13,10 +13,15 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: "monthly",
       priority: 1,
     },
+    {
+      url: `${siteUrl}/stays`,
+      changeFrequency: "monthly",
+      priority: 0.8,
+    },
     ...stays.map((stay) => ({
       url: `${siteUrl}/stays/${stay.slug}`,
       changeFrequency: "monthly" as const,
-      priority: 0.8,
+      priority: 0.7,
     })),
   ];
 }

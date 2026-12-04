@@ -25,7 +25,7 @@ export function PlanStayBar() {
         Plan a stay
       </h2>
       <form
-        action="/plan"
+        action="/stays"
         method="get"
         aria-labelledby="plan-stay-heading"
         className="border border-hairline bg-canvas"
