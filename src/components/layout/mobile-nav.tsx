@@ -77,7 +77,7 @@ export function MobileNav({ activeHref }: { activeHref: string | null }) {
               ref={closeButtonRef}
               type="button"
               onClick={closeMenu}
-              className="inline-flex min-h-11 items-center gap-2 rounded-sm px-3 text-label font-semibold text-forest hover:bg-surface-subtle"
+              className="inline-flex min-h-11 items-center gap-2 rounded-sm px-3 text-label font-semibold text-forest hover:bg-surface-subtle focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-forest focus-visible:ring-offset-2 focus-visible:ring-offset-canvas"
             >
               Close
               <X aria-hidden="true" size={18} strokeWidth={1.75} />
