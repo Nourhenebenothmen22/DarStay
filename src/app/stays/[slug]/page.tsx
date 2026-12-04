@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
+import { Suspense } from "react";
 import { Container } from "@/components/layout/container";
+import { EnquiryDialog } from "@/components/stays/enquiry-dialog";
 import { getStayBySlug, getStayNeighbors, stays, stayTypeLabels } from "@/content/stays";
 import { siteUrl } from "@/lib/metadata";
 import { site } from "@/content/site";
@@ -120,9 +122,9 @@ export default async function StayPage({ params }: Props) {
       </Container>
 
       <Container className="mt-12 lg:mt-16">
-        <p className="max-w-[36rem] border-l border-accent ps-3 text-[0.9375rem] leading-[1.6] text-muted">
-          A design showcase. The stays are illustrative and nothing here is bookable.
-        </p>
+        <Suspense fallback={null}>
+          <EnquiryDialog staySlug={stay.slug} stayName={stay.name} />
+        </Suspense>
       </Container>
 
       {neighbors && (

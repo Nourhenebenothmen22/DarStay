@@ -28,10 +28,6 @@ export function Collection() {
               A small collection of houses chosen for their materials, their
               light and the slower pace of the places they sit in.
             </p>
-            <p className="mt-5 max-w-[34rem] border-l border-accent ps-3 text-[0.9375rem] leading-[1.6] text-muted">
-              A design showcase. The stays are illustrative and nothing here is
-              bookable.
-            </p>
           </div>
         </div>
 

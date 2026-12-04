@@ -19,8 +19,8 @@ export function Footer() {
               {site.tagline}
             </p>
             <p className="mt-6 max-w-[30rem] border-l border-accent ps-3 text-[0.9375rem] leading-[1.6] text-muted">
-              A design showcase. The stays are illustrative and nothing here is
-              bookable.
+              A design showcase. Stays are illustrative. Enquiries are forwarded
+              to hosts, but no booking or availability is confirmed here.
             </p>
           </div>
 

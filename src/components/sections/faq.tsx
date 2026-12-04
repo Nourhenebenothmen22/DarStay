@@ -10,12 +10,12 @@ const faqs = [
   {
     question: "What does “showcase” mean?",
     answer:
-      "DarStay is a design concept for a holiday-stay website. It shows how the experience could look and feel, but it is not a live booking service.",
+      "DarStay is a design concept for a holiday-stay website. The stays are illustrative, with no prices, live availability, or confirmed bookings shown here.",
   },
   {
     question: "Can I book a stay here?",
     answer:
-      "No. Nothing on this site is bookable. There are no prices, availability checks, reservations, or enquiries.",
+      "No. You can send an enquiry request to a host, but this is not a booking, payment, or availability confirmation. The host replies by email.",
   },
   {
     question: "How can someone become a host?",
