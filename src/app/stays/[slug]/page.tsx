@@ -78,7 +78,7 @@ export default async function StayPage({ params }: Props) {
             <h1 className="mt-4 max-w-[15ch] font-display text-[clamp(2.5rem,6vw+1rem,6rem)] leading-[0.98] tracking-[-0.02em] text-forest [text-wrap:balance]">
               {stay.name}
             </h1>
-            <p className="mt-6 max-w-[60ch] text-[1.125rem] leading-[1.75] text-ink">
+            <p className="mt-6 max-w-[60ch] text-[1.125rem] leading-[1.75] text-ink [text-wrap:pretty]">
               {stay.summary}
             </p>
           </div>
