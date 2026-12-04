@@ -110,12 +110,12 @@ export default async function StayPage({ params }: Props) {
 
       <Container className="mt-12 lg:mt-16">
         <div className="grid gap-8 border-t border-hairline pt-8 lg:grid-cols-12 lg:gap-8">
-          <p className="text-[0.8125rem] font-semibold uppercase tracking-[0.12em] text-accent-ink lg:col-span-4">
+          <p className="pt-1 text-[0.8125rem] font-semibold uppercase tracking-[0.12em] text-accent-ink lg:col-span-4">
             The house note
           </p>
-          <div className="lg:col-span-7 lg:col-start-6">
+          <div className="min-w-0 lg:col-span-7 lg:col-start-6">
             {stay.notes.map((note) => (
-              <p key={note.slice(0, 24)} className="mt-0 max-w-[60ch] text-[1.125rem] leading-[1.8] text-ink [&+p]:mt-6">
+              <p key={note.slice(0, 24)} className="mt-0 max-w-[65ch] text-[1.125rem] leading-[1.8] text-ink [&+p]:mt-6">
                 {note}
               </p>
             ))}
