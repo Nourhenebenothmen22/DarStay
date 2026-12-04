@@ -1,0 +1,241 @@
+@import "tailwindcss";
+
+/* ---------------------------------------------------------------------------
+   Primitive tokens — raw brand values, defined once.
+   --------------------------------------------------------------------------- */
+:root {
+  --ds-forest: #183d35;
+  --ds-forest-deep: #102e28;
+  --ds-ivory: #f7f5ef;
+  --ds-ivory-dim: #efebe1;
+  --ds-terracotta: #c77b5a;
+  --ds-charcoal: #252a27;
+  --ds-warm-grey: #777a73;
+  --ds-white: #ffffff;
+
+  --ds-text-muted: #5f625c;
+  --ds-accent-ink: #8a4a32;
+  --ds-border-strong: #8a8f86;
+  --ds-hairline: #d9d3c4;
+
+  --ds-header-height: 4.5rem;
+}
+
+@media (min-width: 64rem) {
+  :root {
+    --ds-header-height: 5.5rem;
+  }
+}
+
+/* ---------------------------------------------------------------------------
+   Semantic tokens exposed to Tailwind. `inline` keeps the runtime reference,
+   so a token is never duplicated as a literal value in a utility.
+   --------------------------------------------------------------------------- */
+@theme inline {
+  --color-canvas: var(--ds-ivory);
+  --color-surface: var(--ds-white);
+  --color-surface-subtle: var(--ds-ivory-dim);
+  --color-surface-inverse: var(--ds-forest);
+  --color-ink: var(--ds-charcoal);
+  --color-forest: var(--ds-forest);
+  --color-forest-deep: var(--ds-forest-deep);
+  --color-ivory: var(--ds-ivory);
+  --color-muted: var(--ds-text-muted);
+  --color-accent: var(--ds-terracotta);
+  --color-accent-ink: var(--ds-accent-ink);
+  --color-hairline: var(--ds-hairline);
+  --color-border-strong: var(--ds-border-strong);
+
+  --font-sans: var(--font-dm-sans);
+  --font-display: var(--font-dm-serif);
+
+  --radius-sm: 2px;
+  --radius-md: 4px;
+  --radius-lg: 6px;
+
+  --container-content: 75rem;
+  --container-wide: 90rem;
+
+  --text-display-hero: clamp(2.75rem, 5.4vw, 5.5rem);
+  --text-display-hero--line-height: 1.06;
+  --text-display-hero--letter-spacing: -0.025em;
+
+  --text-display-l: clamp(2.5rem, 5vw, 4.25rem);
+  --text-display-5xl: clamp(3.5rem, 6.5vw, 4.5rem);
+  --text-display-l--line-height: 1.02;
+  --text-display-l--letter-spacing: -0.015em;
+
+  --text-display-m: clamp(2rem, 3.5vw, 3.25rem);
+  --text-display-m--line-height: 1.08;
+  --text-display-m--letter-spacing: -0.01em;
+
+  --text-heading-l: clamp(1.75rem, 2.5vw, 2.5rem);
+  --text-heading-l--line-height: 1.15;
+  --text-heading-l--letter-spacing: -0.005em;
+
+  --text-heading-m: 1.5rem;
+  --text-heading-m--line-height: 1.25;
+
+  --text-heading-s: 1.125rem;
+  --text-heading-s--line-height: 1.35;
+
+  --text-body-l: 1.125rem;
+  --text-body-l--line-height: 1.7;
+
+  --text-body: 1rem;
+  --text-body--line-height: 1.65;
+
+  --text-body-s: 0.9375rem;
+  --text-body-s--line-height: 1.55;
+
+  --text-label: 0.8125rem;
+  --text-label--line-height: 1.4;
+  --text-label--letter-spacing: 0.01em;
+
+  --text-eyebrow: 0.8125rem;
+  --text-eyebrow--line-height: 1.3;
+  --text-eyebrow--letter-spacing: 0.12em;
+
+  --text-caption: 0.75rem;
+  --text-caption--line-height: 1.4;
+}
+
+@keyframes stay-list-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes arch-draw {
+  from {
+    stroke-dashoffset: var(--dash);
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes light-drift {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(24px, -18px, 0);
+  }
+}
+
+@keyframes light-drift-alt {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-20px, 14px, 0);
+  }
+}
+
+.hero-grain {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)' opacity='.5'/%3E%3C/svg%3E");
+  background-size: 180px 180px;
+}
+
+.hero-arch-draw path {
+  stroke-dasharray: var(--dash);
+  stroke-dashoffset: 0;
+}
+
+.hero-arch-extra {
+  display: none;
+}
+
+@media (min-width: 48rem) {
+  .hero-arch-extra {
+    display: inline;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .hero-arch-draw path {
+    animation: arch-draw 2s ease-out both;
+  }
+  .hero-arch-draw path:nth-child(2) {
+    animation-delay: 0.25s;
+  }
+  .hero-arch-draw path:nth-child(3) {
+    animation-delay: 0.5s;
+  }
+  .hero-light-a {
+    animation: light-drift 22s ease-in-out infinite alternate;
+  }
+  .hero-light-b {
+    animation: light-drift-alt 26s ease-in-out infinite alternate;
+  }
+}
+
+@layer base {
+  html {
+    scrollbar-gutter: stable;
+    scroll-padding-top: calc(var(--ds-header-height) + 1px);
+  }
+
+  body {
+    background-color: var(--ds-ivory);
+    color: var(--ds-charcoal);
+    font-family: var(--font-dm-sans), system-ui, -apple-system, "Segoe UI", sans-serif;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  h1,
+  h2,
+  h3 {
+    overflow-wrap: anywhere;
+  }
+
+  ::selection {
+    background-color: var(--ds-forest);
+    color: var(--ds-ivory);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--ds-forest);
+    outline-offset: 2px;
+  }
+
+  .on-inverse :focus-visible,
+  .on-inverse:focus-visible {
+    outline-color: var(--ds-ivory);
+  }
+
+  dialog::backdrop {
+    background-color: rgb(16 46 40 / 0.55);
+  }
+
+  section[id],
+  main[id],
+  h2[id],
+  article[id] {
+    scroll-margin-top: calc(var(--ds-header-height) + 1px);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+
+    dialog[open] {
+      animation: dialog-in 180ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+  }
+
+  @keyframes dialog-in {
+    from {
+      opacity: 0;
+      transform: translateY(-8px);
+    }
+  }
+}
