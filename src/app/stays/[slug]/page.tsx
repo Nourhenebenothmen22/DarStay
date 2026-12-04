@@ -71,18 +71,18 @@ export default async function StayPage({ params }: Props) {
         </nav>
 
         <div className="mt-8 grid gap-6 lg:grid-cols-12 lg:items-end">
-          <div className="lg:col-span-8">
+          <div className="min-w-0 lg:col-span-8">
             <p className="text-[0.8125rem] font-semibold uppercase tracking-[0.12em] text-accent-ink">
               {stay.region} · {stay.country}
             </p>
-            <h1 className="mt-4 max-w-[12ch] font-display text-[clamp(2.5rem,6vw+1rem,6rem)] leading-[0.98] tracking-[-0.02em] text-forest">
+            <h1 className="mt-4 max-w-[15ch] font-display text-[clamp(2.5rem,6vw+1rem,6rem)] leading-[0.98] tracking-[-0.02em] text-forest [text-wrap:balance]">
               {stay.name}
             </h1>
-            <p className="mt-6 max-w-[52ch] text-[1.125rem] leading-[1.75] text-ink">
+            <p className="mt-6 max-w-[60ch] text-[1.125rem] leading-[1.75] text-ink">
               {stay.summary}
             </p>
           </div>
-          <p className="text-[0.9375rem] text-muted lg:col-span-4 lg:justify-self-end">
+          <p className="min-w-0 text-[0.9375rem] leading-[1.6] text-muted lg:col-span-4 lg:pb-1 lg:justify-self-end">
             {stayTypeLabels[stay.type]} · {stay.setting}
           </p>
         </div>
