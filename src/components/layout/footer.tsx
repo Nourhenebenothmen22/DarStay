@@ -26,7 +26,7 @@ export function Footer() {
 
           <div className="grid grid-cols-1 gap-x-6 gap-y-8 min-[380px]:grid-cols-2 sm:gap-x-10 lg:col-span-7 lg:gap-x-8">
             <nav aria-label="Footer navigation">
-              <h2 className="text-[0.75rem] font-semibold uppercase tracking-[0.12em] text-forest">
+              <h2 className="text-[0.9375rem] font-semibold leading-[1.4] text-forest">
                 Explore
               </h2>
               <ul className="mt-4 list-none space-y-0 p-0">
@@ -41,7 +41,7 @@ export function Footer() {
             </nav>
 
             <nav aria-label="Practical links">
-              <h2 className="text-[0.75rem] font-semibold uppercase tracking-[0.12em] text-forest">
+              <h2 className="text-[0.9375rem] font-semibold leading-[1.4] text-forest">
                 Practical
               </h2>
               <ul className="mt-4 list-none space-y-0 p-0">
