@@ -24,7 +24,7 @@ export function Footer() {
             </p>
           </div>
 
-          <div className="grid grid-cols-2 gap-x-6 gap-y-8 sm:gap-x-10 lg:col-span-7 lg:gap-x-8">
+          <div className="grid grid-cols-1 gap-x-6 gap-y-8 min-[380px]:grid-cols-2 sm:gap-x-10 lg:col-span-7 lg:gap-x-8">
             <nav aria-label="Footer navigation">
               <h2 className="text-[0.75rem] font-semibold uppercase tracking-[0.12em] text-forest">
                 Explore
