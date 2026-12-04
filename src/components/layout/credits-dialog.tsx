@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { X } from "lucide-react";
 import { photoCredits, site } from "@/content/site";
 
@@ -8,11 +8,14 @@ export function CreditsDialog() {
   const dialogRef = useRef<HTMLDialogElement>(null);
   const triggerRef = useRef<HTMLButtonElement>(null);
   const wasOpenRef = useRef(false);
+  const [open, setOpen] = useState(false);
+  const dialogId = "credits-dialog";
 
   function openDialog() {
     const dialog = dialogRef.current;
     if (!dialog || dialog.open) return;
     dialog.showModal();
+    setOpen(true);
   }
 
   function closeDialog() {
@@ -28,6 +31,7 @@ export function CreditsDialog() {
         triggerRef.current?.focus();
       }
       wasOpenRef.current = false;
+      setOpen(false);
     };
 
     const onCancel = () => {
@@ -60,13 +64,16 @@ export function CreditsDialog() {
         type="button"
         onClick={handleOpen}
         aria-haspopup="dialog"
-        className="inline-flex min-h-11 items-center gap-1.5 py-2 text-[1rem] leading-[1.5] text-ink underline decoration-[color-mix(in_oklab,currentColor_40%,transparent)] decoration-1 underline-offset-[3px] transition-colors hover:text-forest hover:decoration-current focus-visible:text-forest focus-visible:decoration-current focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-forest focus-visible:ring-offset-2 focus-visible:ring-offset-canvas"
+        aria-expanded={open}
+        aria-controls={dialogId}
+        className="group inline-flex min-h-11 items-center gap-1.5 py-2 text-[1rem] leading-[1.5] text-ink transition-colors hover:text-forest focus-visible:text-forest focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-forest focus-visible:ring-offset-2 focus-visible:ring-offset-canvas"
       >
-        Credits
-        <span aria-hidden="true" className="text-[0.85em]">+</span>
+        <span className="underline decoration-[color-mix(in_oklab,currentColor_40%,transparent)] decoration-1 underline-offset-[3px] transition-colors group-hover:decoration-current group-focus-visible:decoration-current">Credits</span>
+        <span aria-hidden="true" className="text-[0.85em] text-muted">+</span>
       </button>
 
       <dialog
+        id={dialogId}
         ref={dialogRef}
         onClick={handleBackdropClick}
         aria-labelledby="credits-title"
