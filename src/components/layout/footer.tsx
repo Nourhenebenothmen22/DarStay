@@ -18,7 +18,7 @@ export function Footer() {
             <p className="mt-4 max-w-[24rem] text-body leading-[1.65] text-muted">
               {site.tagline}
             </p>
-            <p className="mt-6 max-w-[30rem] border-l border-accent ps-3 text-[0.9375rem] leading-[1.6] text-muted">
+            <p className="mt-6 max-w-[30rem] text-[0.9375rem] leading-[1.6] text-muted">
               A design showcase. Stays are illustrative. Enquiries are forwarded
               to hosts, but no booking or availability is confirmed here.
             </p>
