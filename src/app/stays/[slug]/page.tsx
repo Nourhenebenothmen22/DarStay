@@ -4,6 +4,7 @@ import Link from "next/link";
 import { Suspense } from "react";
 import { Container } from "@/components/layout/container";
 import { EnquiryDialog } from "@/components/stays/enquiry-dialog";
+import { SeasonBar } from "@/components/stays/season-bar";
 import { getStayBySlug, getStayNeighbors, stays, stayTypeLabels } from "@/content/stays";
 import { siteUrl } from "@/lib/metadata";
 import { site } from "@/content/site";
@@ -56,7 +57,6 @@ export default async function StayPage({ params }: Props) {
     { label: "Sleeps", value: String(stay.sleeps) },
     { label: "Bedrooms", value: String(stay.bedrooms) },
     { label: "Bathrooms", value: String(stay.bathrooms) },
-    { label: "Season", value: stay.season },
   ];
 
   return (
@@ -96,30 +96,38 @@ export default async function StayPage({ params }: Props) {
         </div>
       </Container>
 
-      <Container className="mt-10 lg:mt-14">
-        <dl className="grid grid-cols-2 gap-px border-y border-hairline bg-hairline md:grid-cols-4">
-          {facts.map((fact) => (
-            <div key={fact.label} className="min-w-0 bg-canvas py-5 pr-5 sm:pr-6">
-              <dt className="text-[0.75rem] font-semibold uppercase tracking-[0.1em] text-muted">{fact.label}</dt>
-              <dd className="mt-3 font-display text-[clamp(1.6rem,2.8vw,2.75rem)] leading-[1.1] text-forest [overflow-wrap:anywhere] [text-wrap:pretty]">
-                {fact.value}
-              </dd>
-            </div>
-          ))}
-        </dl>
-      </Container>
-
       <Container className="mt-12 lg:mt-16">
-        <div className="grid gap-8 border-t border-hairline pt-8 lg:grid-cols-12 lg:gap-8">
-          <p className="pt-1 text-[0.8125rem] font-semibold uppercase tracking-[0.12em] text-accent-ink lg:col-span-4">
-            The house note
-          </p>
+        <div className="grid gap-10 border-t border-hairline pt-8 lg:grid-cols-12 lg:gap-8">
+          <div className="min-w-0 lg:col-span-4">
+            <dl className="m-0">
+              {facts.map((fact) => (
+                <div key={fact.label} className="flex items-baseline justify-between gap-4 border-b border-hairline py-3 first:pt-0">
+                  <dt className="text-[0.9375rem] leading-[1.5] text-muted">{fact.label}</dt>
+                  <dd className="font-display text-[1.25rem] leading-none text-forest">{fact.value}</dd>
+                </div>
+              ))}
+            </dl>
+            <div className="mt-8">
+              <SeasonBar season={stay.season} />
+            </div>
+          </div>
+
           <div className="min-w-0 lg:col-span-7 lg:col-start-6">
-            {stay.notes.map((note) => (
-              <p key={note.slice(0, 24)} className="mt-0 max-w-[65ch] text-[1.125rem] leading-[1.8] text-ink [&+p]:mt-6">
-                {note}
-              </p>
-            ))}
+            <h2 className="font-display text-[clamp(1.75rem,3vw,2.5rem)] leading-[1.15] tracking-[-0.01em] text-forest">
+              The house note
+            </h2>
+            <div className="mt-6 max-w-[65ch]">
+              {stay.notes.map((note, index) => (
+                <p
+                  key={note.slice(0, 24)}
+                  className={index === 0
+                    ? "text-[1.1875rem] leading-[1.8] text-ink"
+                    : "mt-6 text-[1.0625rem] leading-[1.8] text-ink"}
+                >
+                  {note}
+                </p>
+              ))}
+            </div>
           </div>
         </div>
       </Container>

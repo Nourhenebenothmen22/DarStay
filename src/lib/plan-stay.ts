@@ -11,14 +11,30 @@ export type Month = (typeof MONTHS)[number];
 const monthIndex = (month: string): number =>
   MONTHS.findIndex((m) => m.toLowerCase() === month.toLowerCase());
 
-export function seasonIncludesMonth(season: string, month: string): boolean {
+export function parseSeasonRange(season: string): { start: number; end: number } | null {
   const parts = season.split(" to ").map((p) => p.trim());
-  if (parts.length !== 2) return true;
+  if (parts.length !== 2) return null;
   const start = monthIndex(parts[0]);
   const end = monthIndex(parts[1]);
+  if (start < 0 || end < 0) return null;
+  return { start, end };
+}
+
+export function seasonIncludesMonth(season: string, month: string): boolean {
+  const range = parseSeasonRange(season);
   const target = monthIndex(month);
-  if (start < 0 || end < 0 || target < 0) return true;
+  if (!range || target < 0) return true;
+  const { start, end } = range;
   return start <= end ? target >= start && target <= end : target >= start || target <= end;
+}
+
+export function isMonthInSeason(monthIndexValue: number, season: string): boolean {
+  const range = parseSeasonRange(season);
+  if (!range) return false;
+  const { start, end } = range;
+  return start <= end
+    ? monthIndexValue >= start && monthIndexValue <= end
+    : monthIndexValue >= start || monthIndexValue <= end;
 }
 
 function monthsInRange(from: string | undefined, to: string | undefined): string[] {
