@@ -30,13 +30,13 @@ export function EnquiryDialog({ staySlug, stayName }: Props) {
   }, [open]);
 
   return (
-    <div className="mt-10 border-t border-hairline pt-8">
+    <div className="mt-10 border-t border-hairline pt-8 lg:pt-10">
       <p className="text-[0.8125rem] font-semibold uppercase tracking-[0.12em] text-accent-ink">Plan your stay</p>
       <h2 className="mt-4 font-display text-[clamp(1.75rem,3vw,2.75rem)] leading-[1.1] tracking-[-0.015em] text-forest">Request this stay</h2>
-      <p className="mt-4 max-w-[38rem] text-[1rem] leading-[1.75] text-muted">
+      <p className="mt-5 max-w-[38rem] text-[1rem] leading-[1.75] text-muted">
         Send a note about {stayName}. This is not a booking or availability confirmation.
       </p>
-      <button type="button" onClick={() => setOpen(true)} className="mt-6 inline-flex min-h-12 items-center gap-3 bg-forest px-7 text-[1rem] font-medium text-ivory transition-colors hover:bg-forest-deep focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-forest focus-visible:ring-offset-2 focus-visible:ring-offset-canvas">
+      <button type="button" onClick={() => setOpen(true)} className="mt-8 inline-flex min-h-14 w-full items-center justify-center gap-3 bg-forest px-8 text-[1rem] font-medium text-ivory transition-colors hover:bg-forest-deep focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-forest focus-visible:ring-offset-2 focus-visible:ring-offset-canvas sm:w-auto">
         <span>Request this stay</span><span aria-hidden="true">→</span>
       </button>
 
@@ -47,7 +47,7 @@ export function EnquiryDialog({ staySlug, stayName }: Props) {
               <p className="text-[0.75rem] font-semibold uppercase tracking-[0.12em] text-accent-ink">Enquiry</p>
               <h2 id="enquiry-title" className="mt-3 font-display text-[2rem] leading-[1.1] text-forest">{stayName}</h2>
             </div>
-            <button type="button" aria-label="Close enquiry form" onClick={() => setOpen(false)} className="inline-flex h-11 w-11 shrink-0 items-center justify-center border border-hairline text-forest hover:bg-surface-subtle focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-forest">×</button>
+            <button type="button" aria-label="Close enquiry form" onClick={() => setOpen(false)} className="inline-flex h-11 w-11 shrink-0 items-center justify-center border border-hairline text-forest hover:bg-surface-subtle focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-forest focus-visible:ring-offset-2 focus-visible:ring-offset-canvas">×</button>
           </div>
 
           <form action={action} className="mt-8 grid gap-5">
