@@ -1,4 +1,5 @@
-import { getMonths, getRegions, getPartySizeOptions } from "@/lib/plan-stay";
+import { getMaxSleeps, getMonths, getRegions } from "@/lib/plan-stay";
+import { GuestsField } from "@/components/plan-a-stay/guests-field";
 
 const fieldClassName =
   "group relative flex min-w-0 flex-col justify-end bg-canvas px-4 py-3 focus-within:z-10 sm:px-5";
@@ -15,10 +16,9 @@ const chevronStyle = {
 
 export function PlanStayBar() {
   const regions = getRegions();
-  const partySizes = getPartySizeOptions();
+  const maxSleeps = getMaxSleeps();
   const months = getMonths();
   const defaultMonth = months.includes("June") ? "June" : (months[0] ?? "June");
-  const defaultParty = partySizes[1]?.value ?? partySizes[0]?.value ?? "2";
 
   return (
     <div>
@@ -34,14 +34,14 @@ export function PlanStayBar() {
         <div className="grid gap-px bg-hairline sm:grid-cols-2 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)_minmax(0,0.9fr)_auto]">
           <div className={fieldClassName}>
             <label
-              htmlFor="plan-region"
+              htmlFor="plan-where"
               className="block text-[0.75rem] font-semibold uppercase tracking-[0.12em] text-muted"
             >
               Where
             </label>
             <select
-              id="plan-region"
-              name="region"
+              id="plan-where"
+              name="where"
               defaultValue="all"
               className={controlClassName}
               style={chevronStyle}
@@ -86,25 +86,10 @@ export function PlanStayBar() {
           </div>
 
           <div className={fieldClassName}>
-            <label
-              htmlFor="plan-party"
-              className="block text-[0.75rem] font-semibold uppercase tracking-[0.12em] text-muted"
-            >
+            <span className="block text-[0.75rem] font-semibold uppercase tracking-[0.12em] text-muted">
               Guests
-            </label>
-            <select
-              id="plan-party"
-              name="party"
-              defaultValue={defaultParty}
-              className={controlClassName}
-              style={chevronStyle}
-            >
-              {partySizes.map((option) => (
-                <option key={option.value} value={option.value}>
-                  {option.label}
-                </option>
-              ))}
-            </select>
+            </span>
+            <GuestsField name="guests" defaultValue={2} min={1} max={maxSleeps} />
             <span
               aria-hidden="true"
               className="pointer-events-none absolute inset-x-0 bottom-0 h-[2px] bg-accent opacity-0 transition-opacity duration-150 group-focus-within:opacity-100"

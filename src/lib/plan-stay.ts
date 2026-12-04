@@ -24,8 +24,12 @@ export function getRegions(): string[] {
   return [...new Set(stays.map((stay) => stay.region))];
 }
 
+export function getMaxSleeps(): number {
+  return Math.max(...stays.map((s) => s.sleeps));
+}
+
 export function getPartySizeOptions(): { value: string; label: string; size: number }[] {
-  const maxSleeps = Math.max(...stays.map((s) => s.sleeps));
+  const maxSleeps = getMaxSleeps();
   const options: { value: string; label: string; size: number }[] = [];
   for (let n = 2; n <= maxSleeps; n += 2) {
     const start = n - 1;
@@ -39,13 +43,14 @@ export function getPartySizeOptions(): { value: string; label: string; size: num
   return options;
 }
 
-export function parsePartySize(value: string): number {
+export function parsePartySize(value: string | null | undefined): number {
+  if (!value) return 2;
   const plus = value.match(/^(\d+)\+$/);
   if (plus) return Number(plus[1]);
   const range = value.match(/^(\d+)-(\d+)$/);
   if (range) return Number(range[2]);
   const n = Number(value);
-  return Number.isFinite(n) && n > 0 ? n : 2;
+  return Number.isFinite(n) && n > 0 ? Math.floor(n) : 2;
 }
 
 function monthsFromSeason(season: string): Month[] {
