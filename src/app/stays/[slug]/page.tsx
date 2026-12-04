@@ -134,7 +134,12 @@ export default async function StayPage({ params }: Props) {
 
       <Container className="mt-12 lg:mt-16">
         <Suspense fallback={null}>
-          <EnquiryDialog staySlug={stay.slug} stayName={stay.name} />
+          <EnquiryDialog
+            staySlug={stay.slug}
+            stayName={stay.name}
+            staySeason={stay.season}
+            maxGuests={stay.sleeps}
+          />
         </Suspense>
       </Container>
 
